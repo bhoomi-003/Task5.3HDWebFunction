@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIT210: Traffic Lights</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="button">
+    <h1>🔴Traffic🟡Lights🟢</h1>
+    <h3>Select the lights you want to turn on</h3>
+
+    <div class="checkbox">
+      <input type="checkbox" id="red" />
+      <label for="red">Red</label><br>
+
+      <input type="checkbox" id="yellow" />
+      <label for="yellow">Yellow</label><br>
+
+      <input type="checkbox" id="green" />
+      <label for="green">Green</label><br>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+  <script>
+    // ======================
+    // 1. Firebase Config (replace with YOURS from Firebase Console)
+    // ======================
+    var firebaseConfig = {
+        apiKey: "AIzaSyCwMCby1rHizjyH9SomoERt5ns_T7loLmM",
+        authDomain: "sit210-5-3hd-task.firebaseapp.com",
+        databaseURL: "https://sit210-5-3hd-task-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "sit210-5-3hd-task",
+        storageBucket: "sit210-5-3hd-task.firebasestorage.app",
+        messagingSenderId: "413455492398",
+        appId: "1:413455492398:web:5d03f0844faadf685a46bf",
+        measurementId: "G-3RZWBDSW1Q"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    var db = firebase.database();
+
+    // ======================
+    // 2. Checkbox handlers
+    // ======================
+    document.getElementById("red").addEventListener("change", function() {
+      db.ref("trafficLights/red").set(this.checked);
+    });
+
+    document.getElementById("yellow").addEventListener("change", function() {
+      db.ref("trafficLights/yellow").set(this.checked);
+    });
+
+    document.getElementById("green").addEventListener("change", function() {
+      db.ref("trafficLights/green").set(this.checked);
+    });
+
+    // ======================
+    // 3. Sync Firebase → UI
+    // ======================
+    db.ref("trafficLights").on("value", (snapshot) => {
+      let data = snapshot.val();
+      if (data) {
+        document.getElementById("red").checked = data.red || false;
+        document.getElementById("yellow").checked = data.yellow || false;
+        document.getElementById("green").checked = data.green || false;
+      }
+    });
+  </script>
+</body>
+</html>
